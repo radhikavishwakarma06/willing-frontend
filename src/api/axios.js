@@ -22,7 +22,7 @@ API.interceptors.response.use(
     const originalRequest = error.config;
     const url = originalRequest?.url || "";
 
-    // ✅ Never retry these — fail silently
+    
     if (
       url.includes("/auth/refresh") ||
       url.includes("/auth/admin/me") ||
@@ -32,7 +32,7 @@ API.interceptors.response.use(
       return Promise.reject(error);
     }
 
-    // ✅ Retry other protected routes once after refresh
+    
     if (error.response?.status === 401 && !originalRequest._retry) {
 
       if (isRefreshing) {
